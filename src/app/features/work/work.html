@@ -1,1 +1,54 @@
-<p>work works!</p>
+<h1>Munkaidő regisztáció</h1>
+
+<form [formGroup]="workForm">
+    <div class="input">
+        <label for="name" class="form-label">
+            Projekt neve
+            @if(workForm.controls.name.invalid && 
+                workForm.controls.name.touched) {
+                <small class="errorText">A kitöltés kötelező, min. 3 karakter</small>
+            }            
+        </label>
+        <input type="text" class="form-control"
+        formControlName="name" id="name">
+    </div>
+
+    <div class="input">
+        <label for="date" class="form-label">
+            Dátum
+            @if(workForm.controls.date.invalid && 
+                workForm.controls.date.touched) {
+                <small class="errorText">A kitöltés kötelező, nem lehet jövőbeli dátum</small>
+            }            
+        </label>
+        <input type="date" class="form-control"
+        formControlName="date" id="date">
+    </div>
+
+    <div class="input">
+        <label for="hoursWorked" class="form-label">
+            Ledolgozott órák
+            @if(workForm.controls.hoursWorked.invalid && 
+                workForm.controls.hoursWorked.touched) {
+                <small class="errorText"> A kitöltés kötelező, minimum 0.5, maximum 12 óra lehet.</small>
+            }            
+        </label>
+        <input type="number" class="form-control"
+        formControlName="hoursWorked" id="hoursWorked">
+    </div>
+
+    <div class="input">
+        <label for="description" class="form-label">
+            Leírás
+            @if(workForm.controls.description.invalid && 
+                workForm.controls.description.touched) {
+                <small class="errorText"> A kitöltés kötelező, Maximum 30 karakter.</small>
+            }            
+        </label>
+        <input type="text" class="form-control"
+        formControlName="description" id="description">
+    </div>
+
+    <button type="submit" class="btn btn-primary my-3" [disabled]="workForm.invalid">Regisztáció</button>
+
+</form>
